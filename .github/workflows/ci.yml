@@ -1,0 +1,50 @@
+name: CI Security & Build Checks
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, Unit Tests, Audit & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install root dependencies
+        run: npm ci --ignore-scripts || npm install --ignore-scripts
+
+      - name: Typecheck frontend and backend
+        run: npm run lint
+
+      - name: Run unit and security tests
+        run: npm test
+
+      - name: Build standalone frontend bundle
+        run: npm run build
+
+      - name: Verify standalone backend package
+        run: npm --prefix backend install --ignore-scripts && npm --prefix backend run lint && npm --prefix backend test
+
+      - name: Run dependency vulnerability audit (when lockfile exists)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm audit --audit-level=high
+          elif command -v bun >/dev/null 2>&1 && [ -f bun.lock ]; then
+            bun pm audit
+          else
+            echo "No npm/bun lockfile audit run in CI; generate package-lock.json for npm audit."
+          fi

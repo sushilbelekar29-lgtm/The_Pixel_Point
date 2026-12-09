@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Jersey 20', sans-serif;
+    --font-subheading: 'Jersey 15', 'Jersey 10', sans-serif;
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0f1e2e;
+    background-color: #e8f0f7;
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.88) 0%, rgba(232, 240, 247, 0) 48%),
+      radial-gradient(circle at 86% 24%, rgba(210, 228, 244, 0.7) 0%, rgba(232, 240, 247, 0) 52%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .btn-spring {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.font-subheading {
+  font-family: var(--font-subheading);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.frost-surface-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(167, 193, 218, 0.65);
+  box-shadow: 0 10px 30px rgba(15, 34, 56, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.frost-surface-dark {
+  background: rgba(16, 27, 42, 0.90);
+  border: 1px solid rgba(216, 232, 248, 0.24);
+  box-shadow: 0 12px 32px rgba(6, 12, 22, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.wheel-slot {
+  transform: translateY(var(--wheel-y, 0px)) rotate(var(--wheel-rot, 0deg));
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.wheel-slot:hover:not(:disabled) {
+  transform: translateY(calc(var(--wheel-y, 0px) - 2px)) rotate(var(--wheel-rot, 0deg)) scale(1.03);
+}
+
+.wheel-slot:active:not(:disabled) {
+  transform: translateY(var(--wheel-y, 0px)) rotate(var(--wheel-rot, 0deg)) scale(0.96);
+}
+
+.btn-spring {
+  transition:
+    transform 230ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-spring:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.025);
+}
+
+.btn-spring:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-slot {
+    transition: none !important;
+  }
+}
