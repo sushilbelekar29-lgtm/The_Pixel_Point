@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { MeasurementUnit, WINTER_MAIL_ITEMS } from './data/winterMailClub.ts';
 import { ActivePage, TopNav } from './components/TopNav.tsx';
 import { HeroEnvelopeSection } from './components/HeroEnvelopeSection.tsx';
@@ -153,6 +154,7 @@ export default function App() {
         onClose={() => setInspectorOpen(false)}
         onSelectIndex={(idx) => setSelectedItemIndex(idx)}
       />
+      <Analytics />
     </div>
   );
 }
